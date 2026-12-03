@@ -686,8 +686,8 @@
       };
     }).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, 'el'));
 
-    const max = rows.length ? Math.max(...rows.map(r => r.total)) : 0;
-    const wildcardWinners = max > 0 ? rows.filter(r => r.total === max) : [];
+    const max = rows.length ? Math.max(...rows.map(r => r.map + r.quiz)) : 0;
+    const wildcardWinners = max > 0 ? rows.filter(r => r.map + r.quiz === max) : [];
 
     tbody.innerHTML = rows.map((r, i) => {
       const isWild = wildcardWinners.includes(r);

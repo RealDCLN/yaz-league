@@ -68,21 +68,6 @@ window.YAZ = window.YAZ || {};
     return map;
   }
 
-  /* Wild card exceptions: week -> nicknames που παίρνουν το wild card
-     ανεξάρτητα από το αποτέλεσμα του υπολογισμού. */
-  function wildcardOverride(week, rows) {
-    const overrides = config().wildcardOverrides || {};
-    const raw = overrides[week] != null ? overrides[week] : overrides[String(week)];
-    if (!raw) return null;
-    const wanted = (Array.isArray(raw) ? raw : [raw])
-      .map(name => String(name).trim().toLowerCase())
-      .filter(Boolean);
-    if (!wanted.length) return null;
-    const byName = new Map((rows || []).map(row => [String(row.nickname || '').trim().toLowerCase(), row]));
-    const picked = wanted.map(name => byName.get(name)).filter(Boolean);
-    return picked.length ? picked : null;
-  }
-
   /* ---------------- matchday / season state ---------------- */
 
   const MATCH_DURATION_MS = 2 * 60 * 60 * 1000;
@@ -264,25 +249,20 @@ window.YAZ = window.YAZ || {};
     });
 
     /* Wild cards: ο/οι παίκτης(-ες) με τους περισσότερους συνολικούς
-       πόντους (χάρτης + quiz) κάθε αγωνιστικής. Σε ισοπαλία κερδίζουν
-       όλοι οι ισόπαλοι πρώτοι. */
+       πόντους (χάρτης + quiz) κάθε αγωνιστικής, ΧΩΡΙΣ τον πολλαπλασιαστή
+       Χ2. Σε ισοπαλία κερδίζουν όλοι οι ισόπαλοι πρώτοι. */
     const wildcardWeeks = new Map();
     allWeeks.forEach(week => {
       const totals = list
-        .map(row => ({ row, pts: row.perWeek.has(week) ? row.perWeek.get(week).points : 0 }))
+        .map(row => ({ row, pts: row.perWeek.has(week) ? row.perWeek.get(week).base : 0 }))
         .filter(x => x.pts > 0);
 
       if (!totals.length) return;
       const max = Math.max(...totals.map(t => t.pts));
-      const override = wildcardOverride(week, list);
-      let winners = override
-        ? override.filter(row => row.perWeek.has(week)).map(row => ({ row, pts: row.perWeek.get(week).points }))
-        : [];
-      if (!winners.length) winners = totals.filter(t => t.pts === max);
-      const points = Math.max(...winners.map(w => w.pts));
+      const winners = totals.filter(t => t.pts === max);
       wildcardWeeks.set(week, {
         week,
-        points,
+        points: max,
         winners: winners.map(w => w.row),
         shared: winners.length > 1
       });
@@ -476,19 +456,9 @@ window.YAZ = window.YAZ || {};
         .filter(c => c.total > 0)
         .sort((a, b) => b.total - a.total || b.map + b.quiz - (a.map + a.quiz) || String(a.nickname).localeCompare(String(b.nickname), 'el'));
 
-      const max = combinedList.length ? combinedList[0].total : 0;
-      const override = wildcardOverride(week, rows);
-      let wildcardWinners = max > 0 ? combinedList.filter(c => c.total === max) : [];
-      let wildcardPoints = max;
-      if (override) {
-        const picked = override
-          .map(row => combinedList.find(c => String(c.playerId) === String(row.id)))
-          .filter(Boolean);
-        if (picked.length) {
-          wildcardWinners = picked;
-          wildcardPoints = Math.max(...picked.map(c => c.total));
-        }
-      }
+      const max = combinedList.length ? Math.max(...combinedList.map(c => c.map + c.quiz)) : 0;
+      const wildcardWinners = max > 0 ? combinedList.filter(c => c.map + c.quiz === max) : [];
+      const wildcardPoints = max;
 
       const conceptFinders = mapResults.filter(r => r.concept);
 

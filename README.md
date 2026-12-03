@@ -37,7 +37,7 @@ Each matchday:
 
 1. **Concept Map** — ~25 locations sharing a hidden concept. The top 10 score **12, 10, 8, 7, 6, 5, 4, 3, 2, 1** points. The first player to identify the concept gets **+3**.
 2. **Geography Quiz** — 25 questions, same points scale.
-3. **Wild Card** — the player with the most combined points (map + quiz) that matchday earns one wild card. Tied leaders all receive one.
+3. **Wild Card** — the player with the most combined points (map + quiz, before any ×2 multiplier) that matchday earns one wild card. Tied leaders all receive one.
 
 Maximum per matchday: **27 points** (12 + 12 + 3).
 
