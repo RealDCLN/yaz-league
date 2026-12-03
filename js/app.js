@@ -253,7 +253,7 @@
       const weekEl = $('nextWeek');
       if (weekEl) weekEl.textContent = String(next.meta.week);
       const when = $('nextWhen');
-      if (when) when.textContent = formatSession(next.start) + ' · ' + cfg.season.time;
+      if (when) when.textContent = formatSession(next.start) + ' · ' + formatTime(next.start);
 
       const note = $('nextNote');
       if (note) {
@@ -262,7 +262,7 @@
         } else if (next.meta.holiday) {
           note.textContent = 'Εορταστική αγωνιστική: δύο τυχαίοι παίκτες κερδίζουν από ένα Χ2.';
         } else if (next.meta.label === 'Πέμπτη') {
-          note.textContent = 'Εξαίρεση εβδομάδας: η αγωνιστική παίζεται Πέμπτη 3/12, όχι Παρασκευή.';
+          note.textContent = 'Εξαίρεση εβδομάδας: η αγωνιστική παίζεται Πέμπτη 3/12 στις 20:30, όχι Παρασκευή.';
         } else {
           note.textContent = 'Το concept μένει μυστικό. Η δουλειά σου είναι να το ανακαλύψεις πρώτος.';
         }
@@ -1262,6 +1262,12 @@
   function formatSession(date) {
     return date.toLocaleDateString('el-GR', {
       weekday: 'long', day: 'numeric', month: 'long', timeZone: TZ
+    });
+  }
+
+  function formatTime(date) {
+    return date.toLocaleTimeString('el-GR', {
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ
     });
   }
 

@@ -146,6 +146,11 @@
     return date.toLocaleDateString('el-GR', { day: '2-digit', month: '2-digit', timeZone: TZ });
   }
 
+  function formatTime(date) {
+    if (!date || isNaN(date.getTime())) return '—';
+    return date.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ });
+  }
+
   function escapeLike(s) {
     return String(s).replace(/[\\%_*]/g, '\\$&');
   }
@@ -550,7 +555,7 @@
     if (meta.label === 'Πέμπτη') flags.push('<span class="mini-flag mini-flag--pin">Πέμπτη 3/12</span>');
 
     box.innerHTML = '' +
-      '<span class="week-info-date">' + (meta.label === 'Πέμπτη' ? 'Πέμπτη' : 'Παρασκευή') + ' · ' + formatDay(new Date(meta.date)) + ' · ' + (cfg.season.time || '19:30') + '</span>' +
+      '<span class="week-info-date">' + (meta.label === 'Πέμπτη' ? 'Πέμπτη' : 'Παρασκευή') + ' · ' + formatDay(new Date(meta.date)) + ' · ' + formatTime(new Date(meta.date)) + '</span>' +
       '<span class="week-info-flags">' + flags.join('') + '</span>' +
       '<span class="week-info-state">' +
         '<span class="mini-state ' + (map ? 'is-on' : '') + '">Χάρτης</span>' +

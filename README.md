@@ -28,7 +28,7 @@ The public site and league content are in Greek; the codebase and this README ar
 | | |
 |---|---|
 | **Season** | Winter 2026-27 |
-| **Matchdays** | 12 (Fridays at 19:30 Europe/Athens; one Thursday exception) |
+| **Matchdays** | 12 (Fridays at 19:30 Europe/Athens; one Thursday exception at 20:30) |
 | **Platform** | GeoGuessr Party Mode + live YouTube broadcast |
 | **Qualification** | Top 16 → 4 pots → 4 groups → Final-8 |
 | **Final** | 1v1 GeoQuiz (quarter-finals, semi-finals, final + third-place match) |
@@ -187,7 +187,7 @@ Everything the site needs at runtime lives in `js/config.js`:
 schedule: [
   { week: 1, date: '2026-11-20T19:30:00+02:00' },
   // ...
-  { week: 3, date: '2026-12-03T19:30:00+02:00', label: 'Πέμπτη' },
+  { week: 3, date: '2026-12-03T20:30:00+02:00', label: 'Πέμπτη' },
   { week: 6, date: '2026-12-25T19:30:00+02:00', holiday: true },
   { week: 7, date: '2027-01-01T19:30:00+02:00', holiday: true }
 ]
