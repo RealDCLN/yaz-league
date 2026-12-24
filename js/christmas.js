@@ -19,11 +19,33 @@
     }
   }
 
+  function rebrand() {
+    const from = 'YAZ LEAGUE';
+    const to = 'YAZ-MAS LEAGUE';
+    if (document.title.indexOf(from) !== -1) document.title = document.title.replace(from, to);
+    if (!document.body) return;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('script,style,noscript,textarea')) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue.indexOf(from) !== -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const hits = [];
+    let node;
+    while ((node = walker.nextNode())) hits.push(node);
+    hits.forEach(n => {
+      n.nodeValue = n.nodeValue.split(from).join(to);
+    });
+  }
+
   function init() {
     if (!isChristmasTime()) return;
 
     const root = document.documentElement;
     root.classList.add('is-christmas');
+    rebrand();
 
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
