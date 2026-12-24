@@ -60,6 +60,7 @@ Maximum per matchday: **27 points** (12 + 12 + 3).
 - **Public registration form** with client-side and database-level validation.
 - **Admin panel** for matchdays, X2/Patreon, groups/bracket, registrations, players and result history.
 - **Demo mode** that runs the full season from a deterministic seed when Supabase is not configured.
+- **Rough Bengali joke mode** — the `বাংলা` button in the header toggles the public page into an intentionally rough, word-by-word Bengali translation and back (client-side only, no build step).
 - **Responsive, accessible UI** with no framework and no build step.
 - **Hardened deployment**: CSP, SRI-pinned CDN scripts, security headers and an admin route excluded from search engines.
 
@@ -99,6 +100,7 @@ Browser
 ├── js/data.js              Supabase or demo data layer
 ├── js/stats.js             pure ranking, multiplier and bracket calculations
 ├── js/app.js               public page rendering
+├── js/bengali.js           rough Bengali joke translation + header toggle
 ├── js/admin.js             admin panel
 ├── js/seed.js              deterministic demo season
 └── js/history.js           static Season 1 archive
@@ -265,6 +267,7 @@ yaz-league/
 │   ├── stats.js                   Standings, wild cards, X2, groups, bracket
 │   ├── data.js                    Supabase or demo data layer
 │   ├── app.js                     Public page
+│   ├── bengali.js                 Rough Bengali translation (header toggle)
 │   └── admin.js                   Admin panel
 ├── css/
 │   ├── styles.css                 Public site

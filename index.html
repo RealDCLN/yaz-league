@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=IBM+Plex+Serif:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=IBM+Plex+Serif:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -44,9 +44,6 @@
         <span class="brand-sub">Winter 2026-27 · DE.VOYAGEUR</span>
       </span>
     </a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Άνοιγμα μενού">
-      <span></span><span></span><span></span>
-    </button>
     <nav class="main-nav" id="mainNav" aria-label="Κύρια πλοήγηση">
       <a href="#katataxi">Κατάταξη</a>
       <a href="#agonistikes">Αγωνιστικές</a>
@@ -56,6 +53,12 @@
       <a href="#egrafi">Εγγραφή</a>
       <a class="nav-cta" data-link="discord" href="#" target="_blank" rel="noopener">Discord</a>
     </nav>
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-pressed="false" aria-label="Μετάφραση στα Μπανγκάλι (αστείο)" title="Rough Bengali translation (joke)">বাংলা</button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Άνοιγμα μενού">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -671,5 +674,6 @@
 <script src="js/stats.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script src="js/bengali.js"></script>
 </body>
 </html>
