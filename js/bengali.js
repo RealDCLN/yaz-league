@@ -688,7 +688,7 @@
   /* ---------------- DOM translation engine ---------------- */
 
   const SKIP_SELECTOR = [
-    '#langToggle', 'script', 'style', 'noscript', 'template',
+    '#langToggle', '#prankToast', 'script', 'style', 'noscript', 'template',
     '.brand-title', '.player-name', '.md-player', '.history-player', '.history-chip',
     '.hb-names', '.ht-name', '.leader-chip-name', '.gt-name', '.bt-name', '.pm-name',
     '.pm-avatar', '#championName', '.group-fixtures b', '.alias'
@@ -712,8 +712,11 @@
   const trackedEls = new Set();
 
   let active = false;
+  let loading = false;
   let btn = null;
   let observer = null;
+  let toastEl = null;
+  let toastTimer = null;
   let baseTitle = '';
   let baseLang = 'el';
   let baseBtnLabel = 'ΔΩΡΟ';
@@ -853,9 +856,89 @@
     setButtonState(true);
   }
 
+  function playTaDa() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const t = ctx.currentTime;
+      [[523.25, 0], [659.25, 0.12], [783.99, 0.24], [1046.5, 0.36]].forEach(pair => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = pair[0];
+        g.gain.setValueAtTime(0.0001, t + pair[1]);
+        g.gain.exponentialRampToValueAtTime(0.11, t + pair[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + pair[1] + 0.36);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t + pair[1]); o.stop(t + pair[1] + 0.4);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1400);
+    } catch (e) {}
+  }
+
+  function hideToast() {
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (!toastEl) return;
+    const el = toastEl;
+    toastEl = null;
+    el.style.opacity = '0';
+    el.style.transform = 'translate(-50%, 16px)';
+    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
+  }
+
+  function showGiftToast() {
+    hideToast();
+    let count = 1;
+    try {
+      count = Number(window.localStorage.getItem('yaz-bengali-prank-count') || '0') + 1;
+      window.localStorage.setItem('yaz-bengali-prank-count', String(count));
+    } catch (e) {}
+
+    const lines = {
+      1: ['🎁 Το «δώρο» σου: <strong>1 μάθημα Bengali</strong>', 'Καλή τύχη! Πάτα ξανά στο κουμπί για να γυρίσεις στα ελληνικά.'],
+      2: ['📚 Έμαθες <strong>37% Bengali</strong>', 'Συνέχισε έτσι και σε λίγο θα μιλάς με προφορά.'],
+      3: ['🏆 <strong>100% Bengali!</strong>', 'Ανεπίσημο πιστοποιητικό: μιλάς λίγο Bengali. Πες το στους φίλους σου.']
+    };
+    const line = lines[Math.min(count, 3)];
+
+    const el = document.createElement('div');
+    el.id = 'prankToast';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:200;max-width:min(92vw,460px);padding:14px 18px;border-radius:14px;border:1px solid rgba(246,197,86,.55);background:linear-gradient(135deg,#1B2330,#101821);color:#EFE7D7;font-family:var(--sans);font-size:14px;line-height:1.45;box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 22px rgba(246,197,86,.22);opacity:0;transition:opacity .25s ease,transform .25s ease;cursor:pointer;text-align:left;';
+    el.innerHTML = '<div style="font-weight:600;font-size:15px;margin-bottom:2px">' + line[0] + '</div>' +
+      '<div style="color:#A6B1BB;font-size:12.5px">' + line[1] + '</div>';
+    document.body.appendChild(el);
+    toastEl = el;
+    requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'translate(-50%,0)'; });
+    el.addEventListener('click', hideToast);
+    toastTimer = setTimeout(hideToast, 7000);
+  }
+
+  function startGift() {
+    if (loading || active || !btn) return;
+    loading = true;
+    btn.disabled = true;
+    const frames = ['✦ Φόρτωση…', '✦ Φόρτωση… 33%', '✦ Φόρτωση… 67%', '🎁 Έτοιμο!'];
+    btn.textContent = frames[0];
+    setTimeout(() => { if (loading) btn.textContent = frames[1]; }, 300);
+    setTimeout(() => { if (loading) btn.textContent = frames[2]; }, 600);
+    setTimeout(() => { if (loading) btn.textContent = frames[3]; }, 900);
+    setTimeout(() => {
+      if (!loading) return;
+      loading = false;
+      btn.disabled = false;
+      turnOn();
+      showGiftToast();
+      playTaDa();
+    }, 1180);
+  }
+
   function turnOff() {
     if (!active) return;
     active = false;
+    hideToast();
     if (observer) { observer.disconnect(); observer = null; }
 
     trackedText.forEach(node => {
@@ -889,8 +972,9 @@
     idleTitle = btn.getAttribute('title') || 'Πάτα για να δεις το δώρο σου';
 
     btn.addEventListener('click', () => {
+      if (loading) return;
       if (active) turnOff();
-      else turnOn();
+      else startGift();
     });
   }
 
