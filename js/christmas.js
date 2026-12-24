@@ -25,8 +25,8 @@
     const root = document.documentElement;
     root.classList.add('is-christmas');
 
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
+    /* Reduced motion gets a still snowfall instead of no snow at all. */
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
@@ -66,35 +66,42 @@
       makeFlakes();
     }
 
-    let last = 0;
-    function frame(now) {
-      const dt = Math.min(48, now - last || 16);
-      last = now;
-      const step = dt / 16.67;
-
+    function render(step) {
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.y += f.speed * step;
-        f.phase += 0.012 * step;
-        const x = f.x + Math.sin(f.phase) * f.sway * 14;
-
-        if (f.y > h + 6) {
-          f.y = -6;
-          f.x = Math.random() * w;
+        if (step) {
+          f.y += f.speed * step;
+          f.phase += 0.012 * step;
+          if (f.y > h + 6) {
+            f.y = -6;
+            f.x = Math.random() * w;
+          }
         }
+        const x = f.x + Math.sin(f.phase) * f.sway * 14;
 
         ctx.beginPath();
         ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(239, 231, 215, ' + f.alpha + ')';
         ctx.fill();
       }
+    }
+
+    let last = 0;
+    function frame(now) {
+      const dt = Math.min(48, now - last || 16);
+      last = now;
+      render(dt / 16.67);
       window.requestAnimationFrame(frame);
     }
 
     resize();
-    window.addEventListener('resize', resize, { passive: true });
-    window.requestAnimationFrame(frame);
+    window.addEventListener('resize', function () {
+      resize();
+      if (reduce) render(0);
+    }, { passive: true });
+    if (reduce) render(0);
+    else window.requestAnimationFrame(frame);
   }
 
   if (document.readyState === 'loading') {
