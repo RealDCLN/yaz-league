@@ -60,7 +60,7 @@ Maximum per matchday: **27 points** (12 + 12 + 3).
 - **Public registration form** with client-side and database-level validation.
 - **Admin panel** for matchdays, X2/Patreon, groups/bracket, registrations, players and result history.
 - **Demo mode** that runs the full season from a deterministic seed when Supabase is not configured.
-- **Rough Bengali joke mode** — the `বাংলা` button in the header toggles the public page into an intentionally rough, word-by-word Bengali translation and back (client-side only, no build step).
+- **Rough Bengali prank mode** — a flashy gold `ΔΩΡΟ` ("gift") button in the header is bait: pressing it switches the public page into an intentionally rough, word-by-word Bengali translation and back (client-side only, no build step).
 - **Responsive, accessible UI** with no framework and no build step.
 - **Hardened deployment**: CSP, SRI-pinned CDN scripts, security headers and an admin route excluded from search engines.
 

@@ -716,7 +716,9 @@
   let observer = null;
   let baseTitle = '';
   let baseLang = 'el';
-  let baseBtnLabel = 'বাংলা';
+  let baseBtnLabel = 'ΔΩΡΟ';
+  let idleAria = 'Άνοιξε το δώρο σου';
+  let idleTitle = 'Πάτα για να δεις το δώρο σου';
 
   function applyTextNode(node) {
     if (!node || node.nodeType !== 3) return;
@@ -827,8 +829,8 @@
     if (!btn) return;
     btn.textContent = on ? 'Ελληνικά' : baseBtnLabel;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Επιστροφή στα Ελληνικά' : 'Μετάφραση στα Μπανγκάλι (αστείο)');
-    btn.title = on ? 'Back to Greek' : 'Rough Bengali translation (joke)';
+    btn.setAttribute('aria-label', on ? 'Επιστροφή στα Ελληνικά' : idleAria);
+    btn.title = on ? 'Επιστροφή στα ελληνικά' : idleTitle;
   }
 
   function turnOn() {
@@ -882,7 +884,9 @@
 
     baseTitle = document.title;
     baseLang = document.documentElement.lang || 'el';
-    baseBtnLabel = btn.textContent.trim() || 'বাংলা';
+    baseBtnLabel = btn.getAttribute('data-idle-label') || btn.textContent.trim() || 'ΔΩΡΟ';
+    idleAria = btn.getAttribute('aria-label') || 'Άνοιξε το δώρο σου';
+    idleTitle = btn.getAttribute('title') || 'Πάτα για να δεις το δώρο σου';
 
     btn.addEventListener('click', () => {
       if (active) turnOff();

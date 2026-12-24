@@ -184,18 +184,46 @@ em{font-style:normal}
 .nav-cta:hover{background:var(--ink-3)}
 
 .header-actions{display:flex;align-items:center;gap:10px;flex:none}
+/* The shiny gold "gift" button is the prank trigger. Bait people into pressing it. */
 .lang-toggle{
-  display:inline-flex;align-items:center;justify-content:center;
-  height:34px;padding:0 12px;
-  font-family:'Noto Sans Bengali',var(--sans);font-size:13px;font-weight:600;line-height:1;
-  color:var(--text);background:transparent;cursor:pointer;white-space:nowrap;
-  border:1px solid var(--line-2);border-radius:8px;
-  transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease);
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font-family:var(--sans);font-size:13px;font-weight:600;line-height:1;letter-spacing:.09em;
+  color:#2A1A03;
+  background:linear-gradient(110deg,#F7D77E 0%,#FFF3C9 22%,#EFB94A 45%,#FFE9A6 64%,#E7A833 84%,#F9DC8B 100%);
+  background-size:220% 100%;
+  border:1px solid rgba(255,246,205,.95);
+  box-shadow:0 0 0 1px rgba(120,74,8,.35),0 0 16px rgba(246,197,86,.38),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(160,96,10,.28);
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  animation:gift-glow 2.2s ease-in-out infinite;
+  transition:transform 140ms var(--ease),filter 160ms var(--ease);
   -webkit-tap-highlight-color:transparent;
 }
-.lang-toggle:hover{background:var(--ink-3);color:var(--paper)}
-.lang-toggle[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#FFF7F2}
-.lang-toggle[aria-pressed="true"]:hover{background:#F04A35;border-color:#F04A35}
+.lang-toggle::before{content:"✦";font-size:11px;line-height:1;color:#7B4B05;transform:translateY(-.5px)}
+.lang-toggle::after{
+  content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;
+  background:linear-gradient(108deg,transparent 32%,rgba(255,255,255,.78) 48%,transparent 64%);
+  transform:translateX(-130%);
+  animation:gift-sheen 3.4s ease-in-out infinite;
+}
+.lang-toggle:hover{transform:translateY(-1px) scale(1.03);filter:brightness(1.06) saturate(1.08)}
+.lang-toggle:active{transform:translateY(0) scale(.97)}
+.lang-toggle[aria-pressed="true"]{
+  gap:6px;padding:0 12px;border-radius:8px;
+  font-size:12.5px;font-weight:500;letter-spacing:0;
+  color:var(--text);background:var(--ink-2);border-color:var(--line-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  text-shadow:none;animation:none;filter:none;transform:none;
+}
+.lang-toggle[aria-pressed="true"]::before{content:"↩";font-size:12px;color:var(--text-3);transform:none}
+.lang-toggle[aria-pressed="true"]::after{display:none}
+.lang-toggle[aria-pressed="true"]:hover{background:var(--ink-3);color:var(--paper);border-color:var(--line-2);transform:translateY(-1px);filter:none}
+@keyframes gift-sheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@keyframes gift-glow{
+  0%,100%{box-shadow:0 0 0 1px rgba(120,74,8,.35),0 0 12px rgba(246,197,86,.30),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(160,96,10,.28)}
+  50%{box-shadow:0 0 0 1px rgba(120,74,8,.35),0 0 22px rgba(246,197,86,.62),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 4px rgba(160,96,10,.28)}
+}
 
 .nav-toggle{
   display:none;flex-direction:column;justify-content:center;gap:5px;
@@ -1290,7 +1318,8 @@ button.history-chip{color:var(--paper-text);border-color:var(--line-paper-2)}
 @media (max-width:539px){
   .header-inner{gap:10px}
   .header-actions{gap:8px}
-  .lang-toggle{padding:0 9px;font-size:12px}
+  .lang-toggle{height:34px;padding:0 12px;font-size:12px;letter-spacing:.07em;gap:5px}
+  .lang-toggle[aria-pressed="true"]{padding:0 9px;font-size:11.5px}
   .season-rail{grid-template-columns:repeat(4,1fr)}
   .countdown{grid-template-columns:repeat(4,1fr)}
   .cd-num{font-size:22px}
@@ -1311,6 +1340,9 @@ button.history-chip{color:var(--paper-text);border-color:var(--line-paper-2)}
 
 @media (max-width:399px){
   .brand-sub{display:none}
+  .lang-toggle{padding:0 9px;font-size:11px;letter-spacing:.05em;gap:4px}
+  .lang-toggle::before{font-size:9px}
+  .lang-toggle[aria-pressed="true"]{padding:0 7px;font-size:11px}
 }
 
 @media (prefers-reduced-motion:reduce){
