@@ -25,9 +25,6 @@
     const root = document.documentElement;
     root.classList.add('is-christmas');
 
-    /* Reduced motion gets a still snowfall instead of no snow at all. */
-    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
     const canvas = document.createElement('canvas');
     canvas.id = 'snowCanvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -96,12 +93,9 @@
     }
 
     resize();
-    window.addEventListener('resize', function () {
-      resize();
-      if (reduce) render(0);
-    }, { passive: true });
-    if (reduce) render(0);
-    else window.requestAnimationFrame(frame);
+    window.addEventListener('resize', resize, { passive: true });
+    /* Always animate the snowfall, even when the system asks for reduced motion. */
+    window.requestAnimationFrame(frame);
   }
 
   if (document.readyState === 'loading') {
