@@ -157,7 +157,7 @@ em{font-style:normal}
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px}
 
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red)}
+.brand{position:relative;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red)}
 .brand-mark{width:20px;height:26px;flex:none}
 .brand-text{display:flex;flex-direction:column;gap:1px}
 .brand-title{
@@ -242,6 +242,24 @@ html[lang="bn"]{
   --mono:'Noto Sans Bengali','JetBrains Mono',ui-monospace,monospace;
 }
 html[lang="bn"] .brand-title{font-family:var(--brand)}
+
+/* ============================ CHRISTMAS ============================ */
+.santa-hat{display:none}
+html.is-christmas .santa-hat{
+  display:block;position:absolute;left:1px;top:-13px;width:25px;height:24px;
+  transform:rotate(-12deg);pointer-events:none;z-index:2;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));
+}
+html.is-christmas .next-card{position:relative}
+html.is-christmas .next-card::after{
+  content:"";position:absolute;top:-27px;right:20px;width:86px;height:64px;
+  pointer-events:none;z-index:2;transform:rotate(8deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M8 34C10 20 20 8 36 5c11-2 21 4 19 12-1 5-6 8-11 6-5-2-10 0-15 6l-3 5z' fill='%23E5432F'/%3E%3Cpath d='M4 34c12-5 28-5 40 0 3 3 1 8-4 8-11-3-21-3-32 0-5 0-7-5-4-8z' fill='%23F7F2E7'/%3E%3Ccircle cx='55' cy='14' r='7' fill='%23F7F2E7'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));
+}
+@media (max-width:759px){
+  html.is-christmas .next-card::after{width:70px;height:52px;top:-22px;right:14px}
+}
 
 /* ============================ HERO ============================ */
 .hero{position:relative;padding:80px 0 0;overflow:hidden}
